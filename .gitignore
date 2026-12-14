@@ -34,7 +34,7 @@ yarn-error.log*
 .env*
 
 # # local contact form messages store
-/data/
+# /data/
 
 # vercel
 .vercel
