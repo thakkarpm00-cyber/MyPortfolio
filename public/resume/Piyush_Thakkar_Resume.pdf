@@ -1,0 +1,281 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 5 0 R /Resources << /Font << /F1 7 0 R /F2 8 0 R >> >> >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 6 0 R /Resources << /Font << /F1 7 0 R /F2 8 0 R >> >> >>
+endobj
+5 0 obj
+<< /Length 5662 >>
+stream
+0.06 0.06 0.06 rg
+BT /F2 22 Tf 1 0 0 1 229.00 744.00 Tm (Piyush Thakkar) Tj ET
+0.18 0.18 0.18 rg
+BT /F1 10.3 Tf 1 0 0 1 170.09 725.00 Tm (Ahmedabad, Gujarat, India | 6353783388 | LinkedIn | GitHub) Tj ET
+0.18 0.18 0.18 rg
+BT /F1 10.3 Tf 1 0 0 1 254.45 711.00 Tm (pmthakkar177@gmail.com) Tj ET
+0.04 0.04 0.04 rg
+BT /F2 11 Tf 1 0 0 1 48.00 685.00 Tm (PROFESSIONAL SUMMARY) Tj ET
+0.22 0.22 0.22 RG 0.7 w 48 679.00 m 564 679.00 l S
+0.06 0.06 0.06 rg
+BT /F1 10.3 Tf 1 0 0 1 48.00 662.00 Tm (Associate Software Developer with hands-on experience building and maintaining full-stack web applications) Tj ET
+0.06 0.06 0.06 rg
+BT /F1 10.3 Tf 1 0 0 1 48.00 647.50 Tm (using React.js, Next.js, TypeScript, Node.js, Express.js, PostgreSQL, Prisma, and MongoDB. Experienced in) Tj ET
+0.06 0.06 0.06 rg
+BT /F1 10.3 Tf 1 0 0 1 48.00 633.00 Tm (developing REST APIs, authentication and authorization, admin dashboards, database-driven applications, API) Tj ET
+0.06 0.06 0.06 rg
+BT /F1 10.3 Tf 1 0 0 1 48.00 618.50 Tm (integration, responsive UI, and application deployment. Strong understanding of modern JavaScript/TypeScript) Tj ET
+0.06 0.06 0.06 rg
+BT /F1 10.3 Tf 1 0 0 1 48.00 604.00 Tm (development, Git-based workflows, API documentation, Docker, and scalable backend architecture. Previously) Tj ET
+0.06 0.06 0.06 rg
+BT /F1 10.3 Tf 1 0 0 1 48.00 589.50 Tm (worked with the MERN stack and PHP/MySQL, with current experience focused on modern React/Next.js and) Tj ET
+0.06 0.06 0.06 rg
+BT /F1 10.3 Tf 1 0 0 1 48.00 575.00 Tm (Node.js/PostgreSQL applications.) Tj ET
+0.04 0.04 0.04 rg
+BT /F2 11 Tf 1 0 0 1 48.00 546.50 Tm (PROFESSIONAL EXPERIENCE) Tj ET
+0.22 0.22 0.22 RG 0.7 w 48 540.50 m 564 540.50 l S
+0.06 0.06 0.06 rg
+BT /F2 10.5 Tf 1 0 0 1 48.00 523.50 Tm (Tridhya Tech, Ahmedabad - Associate Software Developer) Tj ET
+0.06 0.06 0.06 rg
+BT /F2 10.5 Tf 1 0 0 1 469.50 523.50 Tm (Jan 2026 - Present) Tj ET
+0.06 0.06 0.06 rg
+BT /F2 10.2 Tf 1 0 0 1 62.00 507.50 Tm (-) Tj ET
+0.06 0.06 0.06 rg
+BT /F1 10.2 Tf 1 0 0 1 74.00 507.50 Tm (Develop full-stack applications using Next.js, React.js, TypeScript, Node.js, Express.js, PostgreSQL, and) Tj ET
+0.06 0.06 0.06 rg
+BT /F1 10.2 Tf 1 0 0 1 74.00 493.30 Tm (Prisma.) Tj ET
+0.06 0.06 0.06 rg
+BT /F2 10.2 Tf 1 0 0 1 62.00 479.10 Tm (-) Tj ET
+0.06 0.06 0.06 rg
+BT /F1 10.2 Tf 1 0 0 1 74.00 479.10 Tm (Build REST APIs, authentication, authorization, middleware, and role-based access control.) Tj ET
+0.06 0.06 0.06 rg
+BT /F2 10.2 Tf 1 0 0 1 62.00 464.90 Tm (-) Tj ET
+0.06 0.06 0.06 rg
+BT /F1 10.2 Tf 1 0 0 1 74.00 464.90 Tm (Develop Admin/Super Admin dashboards and modules for event, user, moderation, analytics, and platform) Tj ET
+0.06 0.06 0.06 rg
+BT /F1 10.2 Tf 1 0 0 1 74.00 450.70 Tm (management.) Tj ET
+0.06 0.06 0.06 rg
+BT /F2 10.2 Tf 1 0 0 1 62.00 436.50 Tm (-) Tj ET
+0.06 0.06 0.06 rg
+BT /F1 10.2 Tf 1 0 0 1 74.00 436.50 Tm (Design relational database models, migrations, and queries using PostgreSQL & Prisma.) Tj ET
+0.06 0.06 0.06 rg
+BT /F2 10.2 Tf 1 0 0 1 62.00 422.30 Tm (-) Tj ET
+0.06 0.06 0.06 rg
+BT /F1 10.2 Tf 1 0 0 1 74.00 422.30 Tm (Work with Swagger, Docker, Git/GitHub, GitLab and API testing/debugging.) Tj ET
+0.06 0.06 0.06 rg
+BT /F2 10.2 Tf 1 0 0 1 62.00 408.10 Tm (-) Tj ET
+0.06 0.06 0.06 rg
+BT /F1 10.2 Tf 1 0 0 1 74.00 408.10 Tm (Troubleshoot production issues involving APIs, databases, authentication, CORS, uploads, and deployment.) Tj ET
+0.06 0.06 0.06 rg
+BT /F2 10.5 Tf 1 0 0 1 48.00 381.90 Tm (Tridhya Tech, Ahmedabad - Internship) Tj ET
+0.06 0.06 0.06 rg
+BT /F2 10.5 Tf 1 0 0 1 459.00 381.90 Tm (July 2025 - Dec 2025) Tj ET
+0.06 0.06 0.06 rg
+BT /F2 10.2 Tf 1 0 0 1 62.00 365.90 Tm (-) Tj ET
+0.06 0.06 0.06 rg
+BT /F1 10.2 Tf 1 0 0 1 74.00 365.90 Tm (Developed and maintained web application features using JavaScript, React.js, and Node.js, focusing on) Tj ET
+0.06 0.06 0.06 rg
+BT /F1 10.2 Tf 1 0 0 1 74.00 351.70 Tm (building functional, responsive, and user-friendly interfaces.) Tj ET
+0.06 0.06 0.06 rg
+BT /F2 10.2 Tf 1 0 0 1 62.00 337.50 Tm (-) Tj ET
+0.06 0.06 0.06 rg
+BT /F1 10.2 Tf 1 0 0 1 74.00 337.50 Tm (Integrated REST APIs with frontend components to fetch, process, and display dynamic data, ensuring) Tj ET
+0.06 0.06 0.06 rg
+BT /F1 10.2 Tf 1 0 0 1 74.00 323.30 Tm (smooth communication between frontend and backend services.) Tj ET
+0.06 0.06 0.06 rg
+BT /F2 10.2 Tf 1 0 0 1 62.00 309.10 Tm (-) Tj ET
+0.06 0.06 0.06 rg
+BT /F1 10.2 Tf 1 0 0 1 74.00 309.10 Tm (Created reusable React components to improve code maintainability, reduce duplication, and maintain) Tj ET
+0.06 0.06 0.06 rg
+BT /F1 10.2 Tf 1 0 0 1 74.00 294.90 Tm (consistency across application modules.) Tj ET
+0.06 0.06 0.06 rg
+BT /F2 10.2 Tf 1 0 0 1 62.00 280.70 Tm (-) Tj ET
+0.06 0.06 0.06 rg
+BT /F1 10.2 Tf 1 0 0 1 74.00 280.70 Tm (Implemented state management to handle application data, user interactions, and dynamic UI updates) Tj ET
+0.06 0.06 0.06 rg
+BT /F1 10.2 Tf 1 0 0 1 74.00 266.50 Tm (efficiently.) Tj ET
+0.06 0.06 0.06 rg
+BT /F2 10.2 Tf 1 0 0 1 62.00 252.30 Tm (-) Tj ET
+0.06 0.06 0.06 rg
+BT /F1 10.2 Tf 1 0 0 1 74.00 252.30 Tm (Developed responsive user interfaces using HTML, CSS, JavaScript, and React.js, ensuring compatibility) Tj ET
+0.06 0.06 0.06 rg
+BT /F1 10.2 Tf 1 0 0 1 74.00 238.10 Tm (across different screen sizes and devices.) Tj ET
+0.04 0.04 0.04 rg
+BT /F2 11 Tf 1 0 0 1 48.00 207.90 Tm (PROJECTS) Tj ET
+0.22 0.22 0.22 RG 0.7 w 48 201.90 m 564 201.90 l S
+0.06 0.06 0.06 rg
+BT /F2 10.5 Tf 1 0 0 1 48.00 184.90 Tm (Gaytherings - Event Management Platform) Tj ET
+0.18 0.18 0.18 rg
+BT /F1 10 Tf 1 0 0 1 48.00 169.90 Tm (Next.js, React.js, TypeScript, Node.js, Express.js, PostgreSQL, Prisma) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Length 6754 >>
+stream
+0.06 0.06 0.06 rg
+BT /F2 10.2 Tf 1 0 0 1 62.00 744.00 Tm (-) Tj ET
+0.06 0.06 0.06 rg
+BT /F1 10.2 Tf 1 0 0 1 74.00 744.00 Tm (Developed and maintained features for a Super Admin and Admin management platform supporting event and) Tj ET
+0.06 0.06 0.06 rg
+BT /F1 10.2 Tf 1 0 0 1 74.00 729.80 Tm (platform administration.) Tj ET
+0.06 0.06 0.06 rg
+BT /F2 10.2 Tf 1 0 0 1 62.00 715.60 Tm (-) Tj ET
+0.06 0.06 0.06 rg
+BT /F1 10.2 Tf 1 0 0 1 74.00 715.60 Tm (Built frontend functionality using Next.js, React.js, TypeScript, reusable components, and API) Tj ET
+0.06 0.06 0.06 rg
+BT /F1 10.2 Tf 1 0 0 1 74.00 701.40 Tm (integration.) Tj ET
+0.06 0.06 0.06 rg
+BT /F2 10.2 Tf 1 0 0 1 62.00 687.20 Tm (-) Tj ET
+0.06 0.06 0.06 rg
+BT /F1 10.2 Tf 1 0 0 1 74.00 687.20 Tm (Developed backend modules using Node.js, Express.js, TypeScript, Prisma, and PostgreSQL.) Tj ET
+0.06 0.06 0.06 rg
+BT /F2 10.2 Tf 1 0 0 1 62.00 673.00 Tm (-) Tj ET
+0.06 0.06 0.06 rg
+BT /F1 10.2 Tf 1 0 0 1 74.00 673.00 Tm (Implemented and worked with role-based access control, authentication middleware, admin permissions, and) Tj ET
+0.06 0.06 0.06 rg
+BT /F1 10.2 Tf 1 0 0 1 74.00 658.80 Tm (protected APIs.) Tj ET
+0.06 0.06 0.06 rg
+BT /F2 10.2 Tf 1 0 0 1 62.00 644.60 Tm (-) Tj ET
+0.06 0.06 0.06 rg
+BT /F1 10.2 Tf 1 0 0 1 74.00 644.60 Tm (Developed functionality for event management, event categories, tags, moderation, organizer management,) Tj ET
+0.06 0.06 0.06 rg
+BT /F1 10.2 Tf 1 0 0 1 74.00 630.40 Tm (credits, analytics, support, audit activities, and platform configuration.) Tj ET
+0.06 0.06 0.06 rg
+BT /F2 10.2 Tf 1 0 0 1 62.00 616.20 Tm (-) Tj ET
+0.06 0.06 0.06 rg
+BT /F1 10.2 Tf 1 0 0 1 74.00 616.20 Tm (Worked with PostgreSQL relational data models and Prisma migrations, relationships, validation, and) Tj ET
+0.06 0.06 0.06 rg
+BT /F1 10.2 Tf 1 0 0 1 74.00 602.00 Tm (database queries.) Tj ET
+0.06 0.06 0.06 rg
+BT /F2 10.2 Tf 1 0 0 1 62.00 587.80 Tm (-) Tj ET
+0.06 0.06 0.06 rg
+BT /F1 10.2 Tf 1 0 0 1 74.00 587.80 Tm (Integrated Swagger/OpenAPI for API documentation and development/testing.) Tj ET
+0.06 0.06 0.06 rg
+BT /F2 10.2 Tf 1 0 0 1 62.00 573.60 Tm (-) Tj ET
+0.06 0.06 0.06 rg
+BT /F1 10.2 Tf 1 0 0 1 74.00 573.60 Tm (Troubleshot API, database, authentication, file upload, CORS, reverse-proxy, and deployment-related) Tj ET
+0.06 0.06 0.06 rg
+BT /F1 10.2 Tf 1 0 0 1 74.00 559.40 Tm (issues.) Tj ET
+0.06 0.06 0.06 rg
+BT /F2 10.5 Tf 1 0 0 1 48.00 531.20 Tm (E-Hospital Management System) Tj ET
+0.18 0.18 0.18 rg
+BT /F1 10 Tf 1 0 0 1 48.00 516.20 Tm (Next.js, React.js, TypeScript, Node.js, Express.js, PostgreSQL, Prisma) Tj ET
+0.06 0.06 0.06 rg
+BT /F2 10.2 Tf 1 0 0 1 62.00 500.20 Tm (-) Tj ET
+0.06 0.06 0.06 rg
+BT /F1 10.2 Tf 1 0 0 1 74.00 500.20 Tm (Developed a multi-role healthcare management platform supporting Super Admin, Hospital Admin, Doctor,) Tj ET
+0.06 0.06 0.06 rg
+BT /F1 10.2 Tf 1 0 0 1 74.00 486.00 Tm (Pharmacy Owner, and Lab Admin portals.) Tj ET
+0.06 0.06 0.06 rg
+BT /F2 10.2 Tf 1 0 0 1 62.00 471.80 Tm (-) Tj ET
+0.06 0.06 0.06 rg
+BT /F1 10.2 Tf 1 0 0 1 74.00 471.80 Tm (Built responsive web interfaces using Next.js, React.js, TypeScript, and reusable components.) Tj ET
+0.06 0.06 0.06 rg
+BT /F2 10.2 Tf 1 0 0 1 62.00 457.60 Tm (-) Tj ET
+0.06 0.06 0.06 rg
+BT /F1 10.2 Tf 1 0 0 1 74.00 457.60 Tm (Implemented authentication workflows, email OTP verification, JWT authentication, refresh tokens, and) Tj ET
+0.06 0.06 0.06 rg
+BT /F1 10.2 Tf 1 0 0 1 74.00 443.40 Tm (role-based access control.) Tj ET
+0.06 0.06 0.06 rg
+BT /F2 10.2 Tf 1 0 0 1 62.00 429.20 Tm (-) Tj ET
+0.06 0.06 0.06 rg
+BT /F1 10.2 Tf 1 0 0 1 74.00 429.20 Tm (Developed and integrated REST APIs for doctor management, patient records, appointments, prescriptions,) Tj ET
+0.06 0.06 0.06 rg
+BT /F1 10.2 Tf 1 0 0 1 74.00 415.00 Tm (lab orders, and pharmacy management.) Tj ET
+0.06 0.06 0.06 rg
+BT /F2 10.2 Tf 1 0 0 1 62.00 400.80 Tm (-) Tj ET
+0.06 0.06 0.06 rg
+BT /F1 10.2 Tf 1 0 0 1 74.00 400.80 Tm (Implemented database models, relationships, migrations, and queries using PostgreSQL and Prisma ORM.) Tj ET
+0.06 0.06 0.06 rg
+BT /F2 10.2 Tf 1 0 0 1 62.00 386.60 Tm (-) Tj ET
+0.06 0.06 0.06 rg
+BT /F1 10.2 Tf 1 0 0 1 74.00 386.60 Tm (Developed administrative workflows, doctor approval processes, profile management, and doctor) Tj ET
+0.06 0.06 0.06 rg
+BT /F1 10.2 Tf 1 0 0 1 74.00 372.40 Tm (availability features.) Tj ET
+0.06 0.06 0.06 rg
+BT /F2 10.2 Tf 1 0 0 1 62.00 358.20 Tm (-) Tj ET
+0.06 0.06 0.06 rg
+BT /F1 10.2 Tf 1 0 0 1 74.00 358.20 Tm (Integrated frontend and backend modules, implemented API validation and error handling, and used Swagger) Tj ET
+0.06 0.06 0.06 rg
+BT /F1 10.2 Tf 1 0 0 1 74.00 344.00 Tm (and Postman for API documentation and testing.) Tj ET
+0.04 0.04 0.04 rg
+BT /F2 11 Tf 1 0 0 1 48.00 313.80 Tm (CORE STRENGTHS) Tj ET
+0.22 0.22 0.22 RG 0.7 w 48 307.80 m 564 307.80 l S
+0.06 0.06 0.06 rg
+BT /F2 10.1 Tf 1 0 0 1 62.00 290.80 Tm (-) Tj ET
+0.06 0.06 0.06 rg
+BT /F1 10.1 Tf 1 0 0 1 74.00 290.80 Tm (Full-Stack Web Development) Tj ET
+0.06 0.06 0.06 rg
+BT /F2 10.1 Tf 1 0 0 1 62.00 276.80 Tm (-) Tj ET
+0.06 0.06 0.06 rg
+BT /F1 10.1 Tf 1 0 0 1 74.00 276.80 Tm (React.js & Next.js Development) Tj ET
+0.06 0.06 0.06 rg
+BT /F2 10.1 Tf 1 0 0 1 62.00 262.80 Tm (-) Tj ET
+0.06 0.06 0.06 rg
+BT /F1 10.1 Tf 1 0 0 1 74.00 262.80 Tm (Node.js & Express.js Backend Development) Tj ET
+0.06 0.06 0.06 rg
+BT /F2 10.1 Tf 1 0 0 1 62.00 248.80 Tm (-) Tj ET
+0.06 0.06 0.06 rg
+BT /F1 10.1 Tf 1 0 0 1 74.00 248.80 Tm (TypeScript Development) Tj ET
+0.06 0.06 0.06 rg
+BT /F2 10.1 Tf 1 0 0 1 62.00 234.80 Tm (-) Tj ET
+0.06 0.06 0.06 rg
+BT /F1 10.1 Tf 1 0 0 1 74.00 234.80 Tm (PostgreSQL & Prisma) Tj ET
+0.06 0.06 0.06 rg
+BT /F2 10.1 Tf 1 0 0 1 62.00 220.80 Tm (-) Tj ET
+0.06 0.06 0.06 rg
+BT /F1 10.1 Tf 1 0 0 1 74.00 220.80 Tm (REST API Development) Tj ET
+0.06 0.06 0.06 rg
+BT /F2 10.1 Tf 1 0 0 1 62.00 206.80 Tm (-) Tj ET
+0.06 0.06 0.06 rg
+BT /F1 10.1 Tf 1 0 0 1 74.00 206.80 Tm (Authentication & Authorization) Tj ET
+0.06 0.06 0.06 rg
+BT /F2 10.1 Tf 1 0 0 1 62.00 192.80 Tm (-) Tj ET
+0.06 0.06 0.06 rg
+BT /F1 10.1 Tf 1 0 0 1 74.00 192.80 Tm (Admin Dashboard Development) Tj ET
+0.06 0.06 0.06 rg
+BT /F2 10.1 Tf 1 0 0 1 62.00 178.80 Tm (-) Tj ET
+0.06 0.06 0.06 rg
+BT /F1 10.1 Tf 1 0 0 1 74.00 178.80 Tm (Database Design & Integration) Tj ET
+0.06 0.06 0.06 rg
+BT /F2 10.1 Tf 1 0 0 1 62.00 164.80 Tm (-) Tj ET
+0.06 0.06 0.06 rg
+BT /F1 10.1 Tf 1 0 0 1 74.00 164.80 Tm (Responsive UI Development) Tj ET
+0.06 0.06 0.06 rg
+BT /F2 10.1 Tf 1 0 0 1 62.00 150.80 Tm (-) Tj ET
+0.06 0.06 0.06 rg
+BT /F1 10.1 Tf 1 0 0 1 74.00 150.80 Tm (Debugging & Problem Solving) Tj ET
+0.06 0.06 0.06 rg
+BT /F2 10.1 Tf 1 0 0 1 62.00 136.80 Tm (-) Tj ET
+0.06 0.06 0.06 rg
+BT /F1 10.1 Tf 1 0 0 1 74.00 136.80 Tm (Git & GitHub) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman >>
+endobj
+8 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Times-Bold >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000257 00000 n 
+0000000393 00000 n 
+0000006107 00000 n 
+0000012913 00000 n 
+0000012985 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R >>
+startxref
+13056
+%%EOF

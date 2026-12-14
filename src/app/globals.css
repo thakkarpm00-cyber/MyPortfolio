@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-page: #f8f8fa;
+  --bg-band: #f2f2f6;
+  --bg-surface: #ffffff;
+  --bg-surface-muted: #f4f4f6;
+  --border-subtle: rgba(24, 24, 27, 0.09);
+  --text-primary: #09090b;
+  --text-secondary: #52525b;
+  --accent-primary: #6d28d9;
+  --accent-secondary: #0891b2;
+}
+
+.dark {
+  --bg-page: #09090b;
+  --bg-band: #0c0c10;
+  --bg-surface: #111116;
+  --bg-surface-muted: #181820;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --text-primary: #fafafa;
+  --text-secondary: #a1a1aa;
+  --accent-primary: #a78bfa;
+  --accent-secondary: #22d3ee;
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+html:not(.dark) {
+  color-scheme: light;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+::selection {
+  background-color: rgba(139, 92, 246, 0.28);
+  color: inherit;
+}
+
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [type="button"]:not(:disabled),
+  [type="submit"]:not(:disabled),
+  [type="reset"]:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+}
+
+.subtle-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--border-subtle) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px);
+  background-size: 56px 56px;
+}

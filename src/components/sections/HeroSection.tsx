@@ -1,0 +1,409 @@
+"use client";
+
+import { useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import {
+  ArrowRight,
+  CheckCircle2,
+  Database,
+  Download,
+  Layers,
+  Mail,
+  MapPin,
+  Server,
+  Terminal,
+} from "lucide-react";
+import { LinkedInIcon } from "@/components/ui/BrandIcons";
+import { portfolioConfig } from "@/config/portfolio";
+
+type StackLayerKey = "frontend" | "backend" | "database";
+
+const STACK_LAYERS: Record<
+  StackLayerKey,
+  {
+    label: string;
+    file: string;
+    code: string[];
+    badges: string[];
+  }
+> = {
+  frontend: {
+    label: "Frontend",
+    file: "src/app/dashboard/page.tsx",
+    code: [
+      "export default async function Workspace() {",
+      "  const session = await requireAuth();",
+      "  return <RoleDashboard role={session.role} />;",
+      "}",
+    ],
+    badges: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+  },
+  backend: {
+    label: "REST API",
+    file: "src/routes/events.controller.ts",
+    code: [
+      "router.post('/events', authorize('ADMIN'),",
+      "  validate(CreateEventSchema),",
+      "  async (req, res) => res.status(201).json(await createEvent(req.body))",
+      ");",
+    ],
+    badges: ["Node.js", "Express.js", "RBAC", "Swagger"],
+  },
+  database: {
+    label: "Data Layer",
+    file: "prisma/schema.prisma",
+    code: [
+      "model Appointment {",
+      "  id       String   @id @default(cuid())",
+      "  doctor   Doctor   @relation(fields: [doctorId], references: [id])",
+      "  status   Status   @default(SCHEDULED)",
+      "}",
+    ],
+    badges: ["Prisma ORM", "PostgreSQL", "MongoDB", "MySQL"],
+  },
+};
+
+export function HeroSection() {
+  const { hero, social } = portfolioConfig;
+  const shouldReduceMotion = useReducedMotion();
+  const [activeLayer, setActiveLayer] = useState<StackLayerKey>("frontend");
+  const currentLayer = STACK_LAYERS[activeLayer];
+
+  return (
+    <section
+      id="top"
+      className="relative overflow-hidden border-b border-zinc-200/70 pb-20 pt-14 dark:border-white/10 sm:pb-28 sm:pt-20"
+    >
+      {/* Subtle atmospheric accent */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 -top-40 -z-10 flex justify-center overflow-hidden"
+      >
+        <motion.div
+          animate={
+            shouldReduceMotion
+              ? undefined
+              : { scale: [1, 1.05, 1], opacity: [0.75, 1, 0.75] }
+          }
+          transition={{
+            duration: 9,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+          className="h-[420px] w-[780px] rounded-full bg-gradient-to-tr from-violet-500/18 via-cyan-500/10 to-fuchsia-500/12 blur-3xl dark:from-violet-500/22 dark:via-cyan-500/12 dark:to-transparent"
+        />
+      </div>
+
+      <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
+        {/* Left Content Column */}
+        <motion.div
+          initial={shouldReduceMotion ? false : "hidden"}
+          animate="visible"
+          variants={{
+            hidden: {},
+            visible: {
+              transition: { staggerChildren: 0.07 },
+            },
+          }}
+          className="lg:col-span-7"
+        >
+          {/* Availability + Location Pill */}
+          <motion.div
+            variants={
+              shouldReduceMotion
+                ? undefined
+                : {
+                  hidden: { opacity: 0, y: 12 },
+                  visible: {
+                    opacity: 1,
+                    y: 0,
+                    transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
+                  },
+                }
+            }
+            className="mb-6 flex flex-wrap items-center gap-3"
+          >
+            <span className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white/80 px-3.5 py-1.5 text-xs font-medium text-zinc-700 shadow-xs backdrop-blur-sm dark:border-white/10 dark:bg-white/5 dark:text-zinc-300">
+              <span className="relative flex h-2 w-2">
+                {hero.availability.isAvailable ? (
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                ) : null}
+                <span
+                  className={`relative inline-flex h-2 w-2 rounded-full ${hero.availability.isAvailable
+                    ? "bg-emerald-500"
+                    : "bg-zinc-400"
+                    }`}
+                />
+              </span>
+              <span>{hero.availability.label}</span>
+            </span>
+
+            <span className="inline-flex items-center gap-1.5 text-xs text-zinc-500 dark:text-zinc-400">
+              <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{hero.availability.location}</span>
+            </span>
+          </motion.div>
+
+          <motion.p
+            variants={
+              shouldReduceMotion
+                ? undefined
+                : {
+                  hidden: { opacity: 0, y: 12 },
+                  visible: {
+                    opacity: 1,
+                    y: 0,
+                    transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
+                  },
+                }
+            }
+            className="font-mono text-sm font-medium tracking-wide text-violet-600 dark:text-cyan-400"
+          >
+            {hero.name} · {hero.role}
+          </motion.p>
+
+          <motion.h1
+            variants={
+              shouldReduceMotion
+                ? undefined
+                : {
+                  hidden: { opacity: 0, y: 14 },
+                  visible: {
+                    opacity: 1,
+                    y: 0,
+                    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
+                  },
+                }
+            }
+            className="mt-3 text-4xl font-semibold tracking-tight text-zinc-950 dark:text-white sm:text-5xl lg:text-[3.25rem] lg:leading-[1.1]"
+          >
+            {hero.headline}
+          </motion.h1>
+
+          <motion.p
+            variants={
+              shouldReduceMotion
+                ? undefined
+                : {
+                  hidden: { opacity: 0, y: 12 },
+                  visible: {
+                    opacity: 1,
+                    y: 0,
+                    transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
+                  },
+                }
+            }
+            className="mt-5 max-w-2xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-lg"
+          >
+            {hero.description}
+          </motion.p>
+
+          {/* Primary Actions */}
+          <motion.div
+            variants={
+              shouldReduceMotion
+                ? undefined
+                : {
+                  hidden: { opacity: 0, y: 12 },
+                  visible: {
+                    opacity: 1,
+                    y: 0,
+                    transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
+                  },
+                }
+            }
+            className="mt-8 flex flex-wrap items-center gap-3.5"
+          >
+            <a
+              href="#projects"
+              className="group inline-flex items-center gap-2 rounded-xl bg-zinc-950 px-5 py-3 text-sm font-medium text-white shadow-sm transition-all hover:bg-zinc-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 dark:bg-violet-600 dark:hover:bg-violet-500"
+            >
+              <span>{hero.cta.projectsLabel}</span>
+              <ArrowRight
+                className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
+            </a>
+
+            <a
+              href={hero.resumePath}
+              download={hero.resumeFileName}
+              className="inline-flex items-center gap-2 rounded-xl border border-zinc-200 bg-white px-5 py-3 text-sm font-medium text-zinc-800 transition-colors hover:border-zinc-300 hover:bg-zinc-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 dark:border-white/15 dark:bg-white/5 dark:text-zinc-100 dark:hover:border-white/25 dark:hover:bg-white/10"
+            >
+              <Download className="h-4 w-4" aria-hidden="true" />
+              <span>{hero.cta.resumeLabel}</span>
+            </a>
+
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-2 rounded-xl border border-transparent px-4 py-3 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-100 hover:text-zinc-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 dark:text-zinc-300 dark:hover:bg-white/5 dark:hover:text-white"
+            >
+              <Mail className="h-4 w-4" aria-hidden="true" />
+              <span>{hero.cta.contactLabel}</span>
+            </a>
+          </motion.div>
+
+          {/* Social Links */}
+          <motion.div
+            variants={
+              shouldReduceMotion
+                ? undefined
+                : {
+                  hidden: { opacity: 0, y: 10 },
+                  visible: {
+                    opacity: 1,
+                    y: 0,
+                    transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
+                  },
+                }
+            }
+            className="mt-8 flex items-center gap-5 border-t border-zinc-200/80 pt-6 dark:border-white/10"
+          >
+            <span className="text-xs font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-500">
+              Connect
+            </span>
+            <a
+              href={social.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Piyush Thakkar on LinkedIn"
+              className="inline-flex items-center gap-2 text-sm font-medium text-zinc-600 transition-colors hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white"
+            >
+              <LinkedInIcon className="h-4 w-4" aria-hidden="true" />
+              <span>LinkedIn</span>
+            </a>
+          </motion.div>
+        </motion.div>
+
+        {/* Right Interactive Developer Visual */}
+        <motion.div
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+          className="lg:col-span-5"
+        >
+          <motion.div
+            whileHover={shouldReduceMotion ? undefined : { y: -3 }}
+            transition={{ duration: 0.25, ease: "easeOut" }}
+            className="relative rounded-2xl border border-zinc-200 bg-white/90 p-5 shadow-xl shadow-zinc-950/5 backdrop-blur-md dark:border-white/10 dark:bg-[#111116]/95 dark:shadow-black/50"
+          >
+            {/* Terminal Window Header */}
+            <div className="flex items-center justify-between border-b border-zinc-200/80 pb-3.5 dark:border-white/10">
+              <div className="flex items-center gap-2">
+                <span className="h-2.5 w-2.5 rounded-full bg-rose-500/70" />
+                <span className="h-2.5 w-2.5 rounded-full bg-amber-500/70" />
+                <span className="h-2.5 w-2.5 rounded-full bg-emerald-500/70" />
+                <span className="ml-2 font-mono text-xs text-zinc-500 dark:text-zinc-400">
+                  architecture.ts
+                </span>
+              </div>
+              <span className="inline-flex items-center gap-1 rounded-md bg-violet-500/10 px-2 py-0.5 font-mono text-[11px] font-medium text-violet-700 dark:bg-cyan-400/10 dark:text-cyan-400">
+                <Terminal className="h-3 w-3" aria-hidden="true" />
+                <span>Full-Stack</span>
+              </span>
+            </div>
+
+            {/* Interactive Layer Switcher */}
+            <div
+              role="tablist"
+              aria-label="Architecture Stack Layers"
+              className="mt-4 grid grid-cols-3 gap-1.5 rounded-xl bg-zinc-100 p-1 dark:bg-white/5"
+            >
+              {(
+                [
+                  { key: "frontend", icon: Layers, label: "Frontend" },
+                  { key: "backend", icon: Server, label: "REST API" },
+                  { key: "database", icon: Database, label: "Database" },
+                ] as const
+              ).map(({ key, icon: Icon, label }) => {
+                const selected = activeLayer === key;
+                return (
+                  <button
+                    key={key}
+                    type="button"
+                    role="tab"
+                    aria-selected={selected}
+                    onClick={() => setActiveLayer(key)}
+                    className={`relative z-10 inline-flex items-center justify-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-medium transition-colors ${selected
+                      ? "text-zinc-950 dark:text-white"
+                      : "text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-200"
+                      }`}
+                  >
+                    {selected ? (
+                      <motion.span
+                        layoutId="hero-stack-tab"
+                        transition={{
+                          type: "spring",
+                          stiffness: 380,
+                          damping: 32,
+                        }}
+                        className="absolute inset-0 -z-10 rounded-lg bg-white shadow-xs dark:bg-[#1b1b24]"
+                      />
+                    ) : null}
+                    <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>{label}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Code Preview Block */}
+            <div className="mt-4 overflow-hidden rounded-xl border border-zinc-200/90 bg-zinc-950 p-4 text-left dark:border-white/10 dark:bg-[#08080b]">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeLayer}
+                  initial={shouldReduceMotion ? false : { opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={shouldReduceMotion ? undefined : { opacity: 0, y: -6 }}
+                  transition={{ duration: 0.18, ease: "easeOut" }}
+                >
+                  <div className="mb-2.5 flex items-center justify-between text-[11px] font-mono text-zinc-400">
+                    <span>{currentLayer.file}</span>
+                    <span className="text-emerald-400">type-checked</span>
+                  </div>
+                  <pre className="overflow-x-auto font-mono text-xs leading-6 text-zinc-200">
+                    <code>
+                      {currentLayer.code.map((line, index) => (
+                        <span key={index} className="block">
+                          <span className="mr-3 select-none text-zinc-600">
+                            {index + 1}
+                          </span>
+                          {line}
+                        </span>
+                      ))}
+                    </code>
+                  </pre>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+
+            {/* Active Layer Capabilities */}
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeLayer}
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={shouldReduceMotion ? undefined : { opacity: 0, y: -4 }}
+                transition={{ duration: 0.18 }}
+                className="mt-4 flex flex-wrap gap-1.5"
+              >
+                {currentLayer.badges.map((badge) => (
+                  <span
+                    key={badge}
+                    className="inline-flex items-center gap-1 rounded-md border border-zinc-200 bg-zinc-50 px-2.5 py-1 font-mono text-[11px] text-zinc-700 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-300"
+                  >
+                    <CheckCircle2
+                      className="h-3 w-3 text-violet-600 dark:text-cyan-400"
+                      aria-hidden="true"
+                    />
+                    {badge}
+                  </span>
+                ))}
+              </motion.div>
+            </AnimatePresence>
+          </motion.div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}

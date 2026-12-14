@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <linearGradient id="pt-bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#14141c"/>
+      <stop offset="100%" stop-color="#09090b"/>
+    </linearGradient>
+    <linearGradient id="pt-border" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+    <linearGradient id="pt-accent" x1="14" y1="20" x2="50" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fafafa"/>
+      <stop offset="100%" stop-color="#d4d4d8"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#pt-bg)" stroke="url(#pt-border)" stroke-width="3"/>
+
+  <!-- P -->
+  <path
+    d="M15 44V20H25.2C29.4 20 32.1 22.3 32.1 26.2C32.1 30.1 29.4 32.4 25.2 32.4H19.8V44H15ZM19.8 28.4H24.6C26.5 28.4 27.6 27.5 27.6 26.2C27.6 24.9 26.5 24 24.6 24H19.8V28.4Z"
+    fill="url(#pt-accent)"
+  />
+
+  <!-- T -->
+  <path
+    d="M34.5 24.2V20H49.5V24.2H44.4V44H39.6V24.2H34.5Z"
+    fill="#22d3ee"
+  />
+</svg>
