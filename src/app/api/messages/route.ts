@@ -4,6 +4,7 @@ import { isMessagesAuthorized } from "@/lib/messages-auth";
 import {
   createMessage,
   deleteMessageById,
+  getStorageMode,
   listMessages,
   setMessageRead,
 } from "@/lib/messages-store";
@@ -33,10 +34,16 @@ export async function GET() {
   try {
     const messages = await listMessages();
     return NextResponse.json(
-      { protected: auth.protected, authorized: true, messages },
+      {
+        protected: auth.protected,
+        authorized: true,
+        storageMode: getStorageMode(),
+        messages,
+      },
       { status: 200, headers: { "Cache-Control": "no-store" } }
     );
-  } catch {
+  } catch (err) {
+    console.error("Failed to list messages:", err);
     return NextResponse.json(
       { error: "Failed to load messages." },
       { status: 500, headers: { "Cache-Control": "no-store" } }
@@ -98,7 +105,8 @@ export async function POST(request: Request) {
       },
       { status: 201 }
     );
-  } catch {
+  } catch (err) {
+    console.error("Failed to save message:", err);
     return NextResponse.json(
       { error: "Unable to save your message right now. Please try again later." },
       { status: 500 }

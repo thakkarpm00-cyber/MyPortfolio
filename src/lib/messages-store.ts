@@ -11,29 +11,51 @@ const KV_KEY = "portfolio:messages";
 const PRIMARY_FILE = path.join(process.cwd(), "data", "messages.json");
 const FALLBACK_FILE = path.join(os.tmpdir(), "portfolio-messages.json");
 
-function hasKvConfig(): boolean {
-  return Boolean(
-    process.env.KV_REST_API_URL?.trim() &&
-      process.env.KV_REST_API_TOKEN?.trim()
-  );
+export type MessagesStorageMode = "kv" | "local" | "ephemeral";
+
+function getKvCredentials(): { url: string; token: string } | null {
+  const url = (
+    process.env.KV_REST_API_URL ||
+    process.env.UPSTASH_REDIS_REST_URL ||
+    ""
+  )
+    .trim()
+    .replace(/\/$/, "");
+  const token = (
+    process.env.KV_REST_API_TOKEN ||
+    process.env.UPSTASH_REDIS_REST_TOKEN ||
+    ""
+  ).trim();
+
+  if (!url || !token) return null;
+  return { url, token };
 }
 
-async function kvRequest<T>(commandPath: string, body?: string): Promise<T> {
-  const url = process.env.KV_REST_API_URL!.trim().replace(/\/$/, "");
-  const token = process.env.KV_REST_API_TOKEN!.trim();
+export function getStorageMode(): MessagesStorageMode {
+  if (getKvCredentials()) return "kv";
+  if (process.env.VERCEL) return "ephemeral";
+  return "local";
+}
 
-  const res = await fetch(`${url}/${commandPath}`, {
-    method: body !== undefined ? "POST" : "GET",
+async function kvCommand<T>(args: string[]): Promise<T> {
+  const creds = getKvCredentials();
+  if (!creds) {
+    throw new Error("KV credentials are not configured.");
+  }
+
+  const res = await fetch(creds.url, {
+    method: "POST",
     headers: {
-      Authorization: `Bearer ${token}`,
-      ...(body !== undefined ? { "Content-Type": "text/plain" } : {}),
+      Authorization: `Bearer ${creds.token}`,
+      "Content-Type": "application/json",
     },
-    ...(body !== undefined ? { body } : {}),
+    body: JSON.stringify(args),
     cache: "no-store",
   });
 
   if (!res.ok) {
-    throw new Error(`KV request failed with status ${res.status}`);
+    const text = await res.text().catch(() => "");
+    throw new Error(`KV request failed (${res.status}): ${text}`);
   }
 
   return (await res.json()) as T;
@@ -50,6 +72,10 @@ async function readJsonAt(filePath: string): Promise<ContactMessage[] | null> {
 }
 
 async function readLocalMessages(): Promise<ContactMessage[]> {
+  if (process.env.VERCEL) {
+    return (await readJsonAt(FALLBACK_FILE)) ?? [];
+  }
+
   return (
     (await readJsonAt(PRIMARY_FILE)) ??
     (await readJsonAt(FALLBACK_FILE)) ??
@@ -60,30 +86,24 @@ async function readLocalMessages(): Promise<ContactMessage[]> {
 async function writeLocalMessages(messages: ContactMessage[]): Promise<void> {
   const payload = JSON.stringify(messages, null, 2);
 
+  if (process.env.VERCEL) {
+    await fs.writeFile(/*turbopackIgnore: true*/ FALLBACK_FILE, payload, "utf8");
+    return;
+  }
+
   try {
     await fs.mkdir(/*turbopackIgnore: true*/ path.dirname(PRIMARY_FILE), {
       recursive: true,
     });
     await fs.writeFile(/*turbopackIgnore: true*/ PRIMARY_FILE, payload, "utf8");
-  } catch (error) {
-    const code = (error as NodeJS.ErrnoException).code;
-    if (code === "EROFS" || code === "EACCES" || code === "EPERM") {
-      await fs.writeFile(
-        /*turbopackIgnore: true*/ FALLBACK_FILE,
-        payload,
-        "utf8"
-      );
-      return;
-    }
-    throw error;
+  } catch {
+    await fs.writeFile(/*turbopackIgnore: true*/ FALLBACK_FILE, payload, "utf8");
   }
 }
 
 export async function listMessages(): Promise<ContactMessage[]> {
-  if (hasKvConfig()) {
-    const data = await kvRequest<{ result: string | null }>(
-      `get/${encodeURIComponent(KV_KEY)}`
-    );
+  if (getKvCredentials()) {
+    const data = await kvCommand<{ result: string | null }>(["GET", KV_KEY]);
     if (!data.result) return [];
     const parsed = JSON.parse(data.result) as unknown;
     return Array.isArray(parsed) ? (parsed as ContactMessage[]) : [];
@@ -93,11 +113,8 @@ export async function listMessages(): Promise<ContactMessage[]> {
 }
 
 async function saveMessages(messages: ContactMessage[]): Promise<void> {
-  if (hasKvConfig()) {
-    await kvRequest(
-      `set/${encodeURIComponent(KV_KEY)}`,
-      JSON.stringify(messages)
-    );
+  if (getKvCredentials()) {
+    await kvCommand(["SET", KV_KEY, JSON.stringify(messages)]);
     return;
   }
 

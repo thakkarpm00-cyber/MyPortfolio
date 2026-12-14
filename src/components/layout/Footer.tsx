@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { Inbox, Mail } from "lucide-react";
+import { Mail } from "lucide-react";
 import { LinkedInIcon } from "@/components/ui/BrandIcons";
 import { portfolioConfig } from "@/config/portfolio";
 

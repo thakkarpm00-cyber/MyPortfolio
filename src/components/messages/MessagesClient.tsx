@@ -41,6 +41,9 @@ export function MessagesClient() {
   const { theme, mounted, toggleTheme } = useTheme();
   const [messages, setMessages] = useState<ContactMessage[]>([]);
   const [isProtected, setIsProtected] = useState(false);
+  const [storageMode, setStorageMode] = useState<"kv" | "local" | "ephemeral">(
+    "local"
+  );
   const [isAuthorized, setIsAuthorized] = useState(true);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -60,6 +63,7 @@ export function MessagesClient() {
     const data = (await res.json()) as {
       protected?: boolean;
       authorized?: boolean;
+      storageMode?: "kv" | "local" | "ephemeral";
       messages?: ContactMessage[];
       error?: string;
     };
@@ -68,6 +72,7 @@ export function MessagesClient() {
       return {
         unauthorized: true as const,
         protected: true,
+        storageMode: data.storageMode ?? ("local" as const),
         messages: [] as ContactMessage[],
       };
     }
@@ -79,6 +84,7 @@ export function MessagesClient() {
     return {
       unauthorized: false as const,
       protected: Boolean(data.protected),
+      storageMode: data.storageMode ?? ("local" as const),
       messages: Array.isArray(data.messages) ? data.messages : [],
     };
   }, []);
@@ -90,6 +96,7 @@ export function MessagesClient() {
       try {
         const result = await loadMessagesData();
         setIsProtected(result.protected);
+        setStorageMode(result.storageMode);
         if (result.unauthorized) {
           setIsAuthorized(false);
           setMessages([]);
@@ -117,6 +124,7 @@ export function MessagesClient() {
       .then((result) => {
         if (cancelled) return;
         setIsProtected(result.protected);
+        setStorageMode(result.storageMode);
         if (result.unauthorized) {
           setIsAuthorized(false);
           setMessages([]);
@@ -383,6 +391,27 @@ export function MessagesClient() {
                   </code>{" "}
                   in <code className="font-mono">.env.local</code> / Vercel
                   Environment Variables to protect visitor messages.
+                </span>
+              </div>
+            ) : null}
+
+            {storageMode === "ephemeral" ? (
+              <div className="flex items-start gap-2.5 rounded-xl border border-amber-500/25 bg-amber-500/10 p-3.5 text-xs text-amber-800 dark:text-amber-300">
+                <ShieldAlert
+                  className="mt-0.5 h-4 w-4 shrink-0"
+                  aria-hidden="true"
+                />
+                <span>
+                  Running on Vercel without persistent Redis/KV storage. Connect
+                  Upstash Redis in Vercel Storage (or set{" "}
+                  <code className="font-mono font-semibold">
+                    UPSTASH_REDIS_REST_URL
+                  </code>{" "}
+                  and{" "}
+                  <code className="font-mono font-semibold">
+                    UPSTASH_REDIS_REST_TOKEN
+                  </code>
+                  ) so submitted messages persist across serverless instances.
                 </span>
               </div>
             ) : null}
