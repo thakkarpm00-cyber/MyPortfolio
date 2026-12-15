@@ -1,10 +1,12 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { CheckCircle2, ExternalLink, Layers } from "lucide-react";
 import { portfolioConfig } from "@/config/portfolio";
+import { Tilt3D } from "@/components/ui/Tilt3D";
 import {
   RevealSection,
   SectionHeading,
@@ -18,6 +20,7 @@ const loadArchitectureModal = () => import("./ProjectArchitectureModal");
 const ProjectArchitectureModal = dynamic(loadArchitectureModal);
 
 export function ProjectsSection() {
+  const shouldReduceMotion = useReducedMotion();
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(
     null
   );
@@ -46,33 +49,47 @@ export function ProjectsSection() {
         <StaggerContainer className="mt-12 space-y-8">
           {portfolioConfig.projects.map((project, index) => (
             <StaggerItem key={project.id}>
-              <article className="group overflow-hidden rounded-2xl border border-zinc-200/90 bg-white transition-all duration-300 hover:border-violet-500/40 hover:shadow-xl hover:shadow-violet-500/5 dark:border-white/10 dark:bg-[#111116] dark:hover:border-cyan-400/35">
+              <motion.article
+                whileHover={shouldReduceMotion ? undefined : { y: -4 }}
+                transition={{ duration: 0.25, ease: "easeOut" }}
+                className="group overflow-hidden rounded-2xl border border-zinc-200/90 bg-white transition-colors duration-300 hover:border-violet-500/40 hover:shadow-xl hover:shadow-violet-500/5 dark:border-white/10 dark:bg-[#111116] dark:hover:border-cyan-400/35"
+              >
                 <div className="grid items-stretch lg:grid-cols-12">
                   {/* Visual Preview */}
                   <div
-                    className={`group/preview relative flex items-center justify-center overflow-hidden border-b border-zinc-200/80 bg-zinc-950 p-4 sm:p-6 lg:col-span-6 lg:border-b-0 ${
+                    className={`group/preview relative flex min-w-0 items-center justify-center border-b border-zinc-200/80 bg-zinc-950 p-3 sm:p-6 lg:col-span-6 lg:border-b-0 ${
                       index % 2 === 1
                         ? "lg:order-2 lg:border-l"
                         : "lg:border-r"
                     } dark:border-white/10`}
                   >
-                    <div className="relative w-full overflow-hidden rounded-xl border border-white/10 bg-[#08080b] shadow-lg">
-                      <Image
-                        src={project.screenshot}
-                        alt={project.screenshotAlt}
-                        width={1200}
-                        height={750}
-                        sizes="(max-width: 1024px) 100vw, 50vw"
-                        loading="lazy"
-                        unoptimized={project.screenshot.endsWith(".svg")}
-                        className="h-auto w-full object-contain transition-transform duration-500 ease-out group-hover/preview:scale-105"
-                      />
-                    </div>
+                    <Tilt3D
+                      maxTilt={7}
+                      glare
+                      className="w-full rounded-xl"
+                    >
+                      <div className="relative w-full overflow-hidden rounded-xl border border-white/10 bg-[#08080b] shadow-xl">
+                        <Image
+                          src={project.screenshot}
+                          alt={project.screenshotAlt}
+                          width={1200}
+                          height={750}
+                          sizes="(max-width: 1024px) 100vw, 50vw"
+                          loading="lazy"
+                          unoptimized={project.screenshot.endsWith(".svg")}
+                          className="h-auto w-full object-contain transition-transform duration-500 ease-out group-hover/preview:scale-105"
+                        />
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-violet-500/10 via-transparent to-cyan-400/10 opacity-0 transition-opacity duration-300 group-hover/preview:opacity-100"
+                        />
+                      </div>
+                    </Tilt3D>
                   </div>
 
                   {/* Project Details */}
                   <div
-                    className={`flex flex-col justify-between p-6 sm:p-8 lg:col-span-6 ${
+                    className={`flex min-w-0 flex-col justify-between p-5 sm:p-8 lg:col-span-6 ${
                       index % 2 === 1 ? "lg:order-1" : ""
                     }`}
                   >
@@ -131,21 +148,29 @@ export function ProjectsSection() {
                     {/* Links & On-Intent Dynamic Modal Trigger */}
                     <div className="mt-7 flex flex-wrap items-center gap-3 border-t border-zinc-200/80 pt-5 dark:border-white/10">
                       {project.demoUrl ? (
-                        <a
+                        <motion.a
                           href={project.demoUrl}
                           target="_blank"
                           rel="noopener noreferrer"
+                          whileHover={shouldReduceMotion ? undefined : { y: -1 }}
+                          whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
                           aria-label={`${project.title} live site`}
                           className="inline-flex items-center gap-1.5 rounded-lg bg-zinc-950 px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-zinc-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 dark:bg-violet-600 dark:hover:bg-violet-500"
                         >
+                          <span className="relative flex h-1.5 w-1.5">
+                            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-300 opacity-75" />
+                            <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                          </span>
                           <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                           <span>Live Site</span>
-                        </a>
+                        </motion.a>
                       ) : null}
 
-                      <button
+                      <motion.button
                         type="button"
                         disabled={isPending}
+                        whileHover={shouldReduceMotion ? undefined : { y: -1 }}
+                        whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
                         onMouseEnter={() => {
                           void loadArchitectureModal();
                         }}
@@ -163,11 +188,11 @@ export function ProjectsSection() {
                         <span>
                           {isPending ? "Loading..." : "Architecture Overview"}
                         </span>
-                      </button>
+                      </motion.button>
                     </div>
                   </div>
                 </div>
-              </article>
+              </motion.article>
             </StaggerItem>
           ))}
         </StaggerContainer>

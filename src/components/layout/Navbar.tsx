@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import Link from "next/link";
 import { Download, Menu, Moon, Sun, X } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
@@ -12,6 +12,7 @@ export function Navbar() {
   const [activeSection, setActiveSection] = useState<string>("");
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const scrollTimerRef = useRef<number | null>(null);
   const shouldReduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -87,8 +88,64 @@ export function Navbar() {
     };
   }, []);
 
+  useEffect(() => {
+    return () => {
+      if (scrollTimerRef.current !== null) {
+        window.clearTimeout(scrollTimerRef.current);
+      }
+    };
+  }, []);
+
   const handleNavClick = () => {
     setMobileMenuOpen(false);
+  };
+
+  const handleSectionNavigate = (
+    e: MouseEvent<HTMLAnchorElement>,
+    sectionId: string,
+    href: string,
+    fromMobileDrawer: boolean
+  ) => {
+    e.preventDefault();
+    if (scrollTimerRef.current !== null) {
+      window.clearTimeout(scrollTimerRef.current);
+      scrollTimerRef.current = null;
+    }
+
+    if (fromMobileDrawer) {
+      setMobileMenuOpen(false);
+    }
+
+    const performScroll = () => {
+      if (sectionId === "top") {
+        window.scrollTo({
+          top: 0,
+          behavior: shouldReduceMotion ? "auto" : "smooth",
+        });
+        window.history.replaceState(null, "", href);
+        return;
+      }
+
+      const target = document.getElementById(sectionId);
+      if (!target) return;
+
+      const headerOffset = 72;
+      const top =
+        target.getBoundingClientRect().top + window.scrollY - headerOffset;
+      window.scrollTo({
+        top: Math.max(0, top),
+        behavior: shouldReduceMotion ? "auto" : "smooth",
+      });
+      setActiveSection(sectionId);
+      window.history.replaceState(null, "", href);
+    };
+
+    if (fromMobileDrawer) {
+      // Wait for mobile drawer collapse animation before computing target Y
+      scrollTimerRef.current = window.setTimeout(performScroll, 230);
+    } else {
+      performScroll();
+    }
   };
 
   return (
@@ -104,6 +161,7 @@ export function Navbar() {
       >
         <Link
           href="#top"
+          onClick={(e) => handleSectionNavigate(e, "top", "#top", mobileMenuOpen)}
           className="group flex items-center gap-2.5 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
           aria-label={`${portfolioConfig.hero.name} - Back to top`}
         >
@@ -122,6 +180,9 @@ export function Navbar() {
               <li key={item.sectionId}>
                 <a
                   href={item.href}
+                  onClick={(e) =>
+                    handleSectionNavigate(e, item.sectionId, item.href, false)
+                  }
                   aria-current={isActive ? "page" : undefined}
                   className={`relative rounded-lg px-3 py-1.5 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 ${isActive
                     ? "text-zinc-950 dark:text-white"
@@ -207,7 +268,9 @@ export function Navbar() {
                   <a
                     key={item.sectionId}
                     href={item.href}
-                    onClick={handleNavClick}
+                    onClick={(e) =>
+                      handleSectionNavigate(e, item.sectionId, item.href, true)
+                    }
                     className={`rounded-lg px-3 py-2 text-sm font-medium transition-colors ${isActive
                       ? "bg-violet-500/10 text-violet-700 dark:bg-white/10 dark:text-cyan-400"
                       : "text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-white/5"

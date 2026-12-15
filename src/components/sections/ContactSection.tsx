@@ -170,7 +170,7 @@ export function ContactSection() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Contact Details Left Column */}
-          <RevealSection className="lg:col-span-5">
+          <RevealSection className="min-w-0 lg:col-span-5">
             <SectionHeading
               eyebrow={contact.eyebrow}
               title={contact.headline}
@@ -240,11 +240,11 @@ export function ContactSection() {
           </RevealSection>
 
           {/* Contact Form Right Column */}
-          <RevealSection delay={0.08} className="lg:col-span-7">
+          <RevealSection delay={0.08} className="min-w-0 lg:col-span-7">
             <form
               noValidate
               onSubmit={handleSubmit}
-              className="rounded-2xl border border-zinc-200/90 bg-white p-6 shadow-xs dark:border-white/10 dark:bg-[#111116] sm:p-8"
+              className="rounded-2xl border border-zinc-200/90 bg-white p-5 shadow-xs dark:border-white/10 dark:bg-[#111116] sm:p-8"
             >
               <div className="grid gap-5 sm:grid-cols-2">
                 <div>
@@ -427,10 +427,12 @@ export function ContactSection() {
               </AnimatePresence>
 
               <div className="mt-6 flex items-center justify-end">
-                <button
+                <motion.button
                   type="submit"
                   disabled={submitState.status === "submitting"}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-zinc-950 px-6 py-3 text-sm font-medium text-white shadow-sm transition-all hover:bg-zinc-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 disabled:cursor-not-allowed disabled:opacity-65 dark:bg-violet-600 dark:hover:bg-violet-500 sm:w-auto"
+                  whileHover={{ y: -1 }}
+                  whileTap={{ scale: 0.98 }}
+                  className="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-zinc-950 px-6 py-3 text-sm font-medium text-white shadow-sm transition-colors hover:bg-zinc-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 disabled:cursor-not-allowed disabled:opacity-65 dark:bg-violet-600 dark:hover:bg-violet-500 sm:w-auto"
                 >
                   {submitState.status === "submitting" ? (
                     <>
@@ -442,11 +444,14 @@ export function ContactSection() {
                     </>
                   ) : (
                     <>
-                      <Send className="h-4 w-4" aria-hidden="true" />
+                      <Send
+                        className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        aria-hidden="true"
+                      />
                       <span>{contact.submitLabel}</span>
                     </>
                   )}
-                </button>
+                </motion.button>
               </div>
             </form>
           </RevealSection>

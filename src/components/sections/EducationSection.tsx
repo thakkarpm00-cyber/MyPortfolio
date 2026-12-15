@@ -1,5 +1,6 @@
 "use client";
 
+import { motion, useReducedMotion } from "framer-motion";
 import { BookOpen, GraduationCap, Sparkles } from "lucide-react";
 import { portfolioConfig } from "@/config/portfolio";
 import {
@@ -10,6 +11,8 @@ import {
 } from "@/components/ui/MotionPrimitives";
 
 export function EducationSection() {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <section
       id="education"
@@ -26,7 +29,7 @@ export function EducationSection() {
 
         <div className="mt-12 grid gap-8 lg:grid-cols-12">
           {/* Education Card(s) */}
-          <RevealSection className="lg:col-span-5">
+          <RevealSection className="min-w-0 lg:col-span-5">
             <div className="flex h-full flex-col justify-between rounded-2xl border border-zinc-200/90 bg-white p-6 dark:border-white/10 dark:bg-[#111116] sm:p-7">
               <div>
                 <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-violet-600 dark:text-cyan-400">
@@ -71,7 +74,7 @@ export function EducationSection() {
           </RevealSection>
 
           {/* Continuous Learning Grid */}
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             <div className="mb-4 flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
               <BookOpen className="h-4 w-4 text-violet-600 dark:text-cyan-400" aria-hidden="true" />
               <span>Continuous Learning Focus</span>
@@ -80,7 +83,15 @@ export function EducationSection() {
             <StaggerContainer className="grid gap-4 sm:grid-cols-2">
               {portfolioConfig.continuousLearning.map((topic) => (
                 <StaggerItem key={topic.title}>
-                  <div className="group h-full rounded-2xl border border-zinc-200/90 bg-white p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-violet-500/40 dark:border-white/10 dark:bg-[#111116] dark:hover:border-cyan-400/35">
+                  <motion.div
+                    whileHover={shouldReduceMotion ? undefined : { y: -4 }}
+                    transition={{ duration: 0.2, ease: "easeOut" }}
+                    className="group relative h-full overflow-hidden rounded-2xl border border-zinc-200/90 bg-white p-5 transition-colors duration-200 hover:border-violet-500/40 dark:border-white/10 dark:bg-[#111116] dark:hover:border-cyan-400/35"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-violet-500 to-cyan-400 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                    />
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-mono text-[11px] uppercase tracking-wider text-violet-600 dark:text-cyan-400">
                         {topic.category}
@@ -96,7 +107,7 @@ export function EducationSection() {
                     <p className="mt-1.5 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-sm">
                       {topic.focus}
                     </p>
-                  </div>
+                  </motion.div>
                 </StaggerItem>
               ))}
             </StaggerContainer>

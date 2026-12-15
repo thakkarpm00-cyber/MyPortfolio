@@ -34,6 +34,7 @@
 html {
   scroll-behavior: smooth;
   color-scheme: dark;
+  overflow-x: clip;
 }
 
 html:not(.dark) {
@@ -49,6 +50,7 @@ html:not(.dark) {
 body {
   background-color: var(--bg-page);
   color: var(--text-primary);
+  overflow-x: clip;
   font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
   transition:
     background-color 200ms ease,
@@ -61,6 +63,7 @@ body {
 }
 
 @layer base {
+
   button:not(:disabled),
   [role="button"]:not([aria-disabled="true"]),
   [type="button"]:not(:disabled),
